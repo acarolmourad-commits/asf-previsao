@@ -37,11 +37,13 @@ const {chromium}=require('playwright');
  for(const width of [390,1280]) for(const english of [false,true]) {
    const page=await browser.newPage({viewport:{width,height:900}});
    const origin='https://previsao.asf.surf/'+(english?'?lang=en':'');
+   const safetyDestination='https://alerta.asf.surf/#faq';
    const destination='https://asf.surf/?lang='+(english?'en':'pt-BR')+'#forecast-home-card';
    await page.route('**/*',route=>{
      const url=new URL(route.request().url());
      if(url.href===origin) return route.fulfill({contentType:'text/html',body:html.replace('<p>Mapa externo desativado nesta captura isolada.</p>','<iframe class="embed" title="Mapa isolado"></iframe>')});
      if(url.origin==='https://asf.surf' && url.pathname==='/' && url.search===new URL(destination).search) return route.fulfill({contentType:'text/html',body:'<a id="forecast-home-card">Destino simulado</a>'});
+     if(url.origin==='https://alerta.asf.surf' && url.pathname==='/') return route.fulfill({contentType:'text/html',body:'<h2 id="faq">Perguntas frequentes</h2>'});
      return route.abort();
    });
    await page.goto(origin,{waitUntil:'domcontentloaded'});
@@ -53,6 +55,14 @@ const {chromium}=require('playwright');
    assert.ok(await link.evaluate(element=>element===document.activeElement&&element.matches(':focus-visible')));
    await link.press('Enter');
    await page.waitForURL(destination);
+   await page.goBack({waitUntil:'domcontentloaded'});
+   const alertLink=page.getByRole('link',{name:english?/ASF Alerta safety FAQ \(in Portuguese\)/:/Perguntas de segurança no ASF Alerta/});
+   assert.equal(await alertLink.count(),1);
+   assert.equal(await alertLink.getAttribute('href'),safetyDestination);
+   assert.equal(await alertLink.getAttribute('hreflang'),'pt-BR');
+   await alertLink.press('Enter');
+   await page.waitForURL(safetyDestination);
+   assert.equal(await page.locator('#faq:target').innerText(),'Perguntas frequentes');
    await page.close();
  }
  }finally{await browser.close();}
