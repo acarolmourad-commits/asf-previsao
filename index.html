@@ -16,54 +16,111 @@
 {"@context":"https://schema.org","@type":"WebApplication","name":"ASF Previsão","url":"https://previsao.asf.surf/","applicationCategory":"SportsApplication","operatingSystem":"Web","inLanguage":["pt-BR","en"],"isPartOf":{"@type":"WebSite","name":"ASF — Associação Surf Feminino","url":"https://asf.surf/"}}
 </script>
 <style>
-:root{--primary:#00A8CC;--dark:#0E2439;--purple:#9B59B6;--bg:#F7FBFC;--gray:#5A6B7A}
-*{margin:0;padding:0;box-sizing:border-box}
-body{font-family:'Outfit',system-ui,sans-serif;background:var(--bg);color:var(--dark)}
-nav{position:sticky;top:0;background:#fff;border-bottom:1px solid #E5EEF2;padding:10px 16px;display:flex;gap:14px;flex-wrap:wrap;z-index:10;justify-content:center}
-nav a{color:var(--primary);text-decoration:none;font-weight:700;font-size:13px}
-nav a.on{color:var(--purple)}
-header{background:linear-gradient(135deg,var(--primary),var(--purple));color:#fff;padding:44px 20px 32px;text-align:center}
-header h1{font-size:clamp(22px,5vw,32px);margin:6px 0}
-header .tag{font-size:11px;letter-spacing:2px;text-transform:uppercase;opacity:.9}
-header p{opacity:.95;font-size:14px}
-.wrap{max-width:960px;margin:0 auto;padding:24px 16px 60px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
-.card{background:#fff;border-radius:14px;padding:16px 18px;box-shadow:0 2px 10px rgba(14,36,57,.06)}
-.card h2{font-size:15px;margin-bottom:6px}
-.big{font-size:28px;font-weight:800;color:var(--primary)}
-.muted{color:var(--gray);font-size:12.5px}
-.badge{display:inline-block;font-size:11px;font-weight:700;padding:3px 10px;border-radius:999px;margin-top:8px}
-.boa{background:#E3F8EF;color:#0B8A5F}.ok{background:#FFF6E0;color:#9A6B00}.ruim{background:#FDE8E8;color:#B42318}
-.section-title{font-size:18px;font-weight:800;margin:28px 0 4px}
-.section-sub{color:var(--gray);font-size:13px;margin-bottom:14px}
-.partner{background:linear-gradient(135deg,#0E2439,#00A8CC);color:#fff;border-radius:16px;padding:22px;text-align:center;box-shadow:0 6px 20px rgba(0,168,204,.25)}
-.partner h2{font-size:20px;margin-bottom:6px}
-.partner p{font-size:13.5px;opacity:.92;margin-bottom:14px}
-.partner .btn{display:inline-block;background:#fff;color:#0E2439;font-weight:800;font-size:14px;padding:12px 26px;border-radius:12px;text-decoration:none}
-.partner .btn:hover{filter:brightness(.95)}
-.src{display:flex;gap:12px;align-items:center;background:#fff;border-radius:14px;padding:14px 16px;box-shadow:0 2px 10px rgba(14,36,57,.06);text-decoration:none;color:inherit;border:1.5px solid transparent;transition:.15s}
-.src:hover{border-color:var(--primary);transform:translateY(-2px)}
-.src .ic{font-size:26px}
-.src b{display:block;font-size:14.5px}
-.src small{color:var(--gray);font-size:12px}
-.src .free{margin-left:auto;font-size:10.5px;font-weight:800;color:#0B8A5F;background:#E3F8EF;padding:3px 9px;border-radius:999px;white-space:nowrap}
-.embed{border-radius:14px;overflow:hidden;box-shadow:0 2px 10px rgba(14,36,57,.08);border:0}
-.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
-.meta span{background:#F0F7FA;border-radius:8px;padding:4px 9px;font-size:11.5px;font-weight:600;color:var(--dark)}
-.ftable{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 2px 10px rgba(14,36,57,.06);font-size:12.5px}
-.ftable th,.ftable td{padding:9px 8px;text-align:center;border-bottom:1px solid #EFF4F7}
-.ftable th{background:var(--dark);color:#fff;font-size:11px;font-weight:700;white-space:nowrap}
-.ftable td.bname{text-align:left;font-weight:700;white-space:nowrap}
-.cell-boa{background:#E3F8EF;color:#0B8A5F;font-weight:700}
-.cell-ok{background:#FFF6E0;color:#9A6B00;font-weight:700}
-.cell-ruim{background:#FDE8E8;color:#B42318;font-weight:700}
-.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:11.5px;color:var(--gray);margin-top:8px}
-.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px}
-.table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
-.updated{font-size:11.5px;color:var(--gray);margin-top:10px;text-align:right}
-footer{text-align:center;font-size:12.5px;color:var(--gray);padding:24px;border-top:1px solid #E5EEF2}
+/* Local layout: shared navigation styles must not override the language switch. */
+:root{--primary:#00788e;--dark:#103347;--purple:#7154a1;--bg:#f5f9fa;--gray:#526879;--line:#dce8ed;--soft:#e8f5f7}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:'Outfit',system-ui,sans-serif;font-size:16px;line-height:1.55;background:var(--bg);color:var(--dark);-webkit-font-smoothing:antialiased}
+h1,h2,h3,p{margin:0}
+a{color:var(--primary);text-underline-offset:3px}
+a:hover{color:#005e70}
+a,button,summary{touch-action:manipulation}
+:focus-visible{outline:3px solid #7154a1;outline-offset:4px}
+::selection{background:#c8eaf0}
+[id]{scroll-margin-top:88px}
+.skip-link{position:fixed;left:16px;top:12px;z-index:100;background:var(--dark);color:#fff;padding:12px 18px;border-radius:10px;transform:translateY(-160%)}
+.skip-link:focus{transform:none;color:#fff}
+.site-header{background:linear-gradient(115deg,#e7f5f7 0%,#f8fbfc 65%,#f0edf7 100%);border-bottom:1px solid var(--line)}
+.header-inner,.nav-inner,.wrap,.footer-inner{max-width:1160px;margin:0 auto;padding-inline:24px}
+.header-inner{padding-block:22px 32px}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{display:inline-flex;gap:11px;align-items:center;color:var(--dark);text-decoration:none;font-weight:700;font-size:14px}
+.brand-mark{display:grid;place-items:center;width:47px;height:42px;border-radius:13px;background:var(--dark);color:#fff;font-size:16px;letter-spacing:.05em}
+.language-switch{display:flex;align-items:center;gap:4px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:4px}
+.language-switch a{display:flex;align-items:center;justify-content:center;min-height:40px;padding:8px 14px;border-radius:999px;background:#fff;color:var(--dark);font-size:13px;font-weight:700;text-decoration:none}
+.language-switch a[aria-current="page"]{background:var(--primary);color:#fff}
+.language-switch a:hover{background:#dceff2;color:var(--dark)}
+.hero-copy{max-width:820px;margin-top:28px}
+.tag{color:var(--primary);font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:700}
+.hero-copy h1{max-width:790px;font-size:clamp(30px,4vw,46px);line-height:1.12;letter-spacing:-.025em;margin:12px 0 16px}
+.hero-copy p{max-width:780px;color:var(--gray);font-size:16px;line-height:1.6}
+.section-nav{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line)}
+.nav-inner{display:flex;gap:8px;padding-block:8px}
+.section-nav a{display:flex;align-items:center;justify-content:center;min-height:44px;padding:10px 18px;color:var(--dark);font-size:14px;font-weight:700;text-decoration:none;border-radius:9px}
+.section-nav a:hover,.section-nav a:focus-visible{background:var(--soft);color:var(--primary)}
+.wrap{padding-top:28px;padding-bottom:40px}
+.forecast-section{margin-top:36px}
+.section-title{font-size:clamp(22px,2.3vw,28px);font-weight:800;line-height:1.25;letter-spacing:-.015em;margin-bottom:8px}
+.section-sub{color:var(--gray);font-size:15px;max-width:900px;margin-bottom:18px}
+.model-notes{margin:-6px 0 18px;color:var(--gray);font-size:13px}
+.model-notes summary{cursor:pointer;font-weight:600;width:fit-content;padding:8px 0}
+.model-notes p{max-width:880px;margin-top:4px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.forecast-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+.grid>*{min-width:0}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 4px 16px rgba(16,51,71,.035)}
+.forecast-grid .card{display:flex;flex-direction:column}
+.card h3{font-size:16px;line-height:1.4;min-height:45px}
+.big{font-size:40px;line-height:1.15;font-weight:800;letter-spacing:-.025em;color:var(--primary);margin:8px 0}
+.muted{color:var(--gray);font-size:13px}
+.meta{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 4px}
+.meta span{background:#f0f6f8;border-radius:7px;padding:5px 8px;font-size:12px;font-weight:600;color:var(--dark)}
+.badge{display:block;width:fit-content;max-width:100%;font-size:12px;font-weight:700;line-height:1.45;padding:5px 9px;border-radius:8px;margin:10px 0 14px}
+.boa{background:#e3f8ef;color:#116344}.ok{background:#fff6e0;color:#795300}.ruim{background:#fde8e8;color:#a4212a}
+.card-details{margin-top:auto;padding-top:12px;border-top:1px solid var(--line)}
+.card-details summary{font-size:13px;cursor:pointer;color:var(--gray);padding-block:4px}
+.card-details p{margin-top:8px;overflow-wrap:anywhere}
+.updated{font-size:13px;color:var(--gray);background:#edf5f7;border-left:3px solid var(--primary);padding:12px 14px;margin-bottom:18px;border-radius:0 8px 8px 0}
+.empty-state{grid-column:1/-1;padding:28px;border:1px dashed #b9cfd8;border-radius:14px;background:#fff;color:var(--gray);font-size:15px}
+.partner{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:24px;background:linear-gradient(110deg,#103347,#07586c);color:#fff;border-radius:18px;padding:22px 24px}
+.partner .tag{color:#c2e9ef;font-size:11px;letter-spacing:.12em}
+.partner h2{font-size:20px;line-height:1.3;margin:5px 0 8px}
+.partner p{font-size:14px;color:#e0eff2;max-width:700px}
+.partner .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;background:#fff;color:var(--dark);font-weight:700;font-size:14px;padding:12px 20px;border-radius:10px;text-decoration:none;text-align:center;white-space:nowrap}
+.partner .btn:hover{background:#e7f5f7}
+.table-hint{font-size:13px;color:var(--gray);margin:0 0 10px}
+.table-scroll{max-width:100%;overflow-x:auto;border:1px solid var(--line);border-radius:16px;background:#fff;overscroll-behavior-x:contain;scrollbar-color:#809ba8 #edf4f6;-webkit-overflow-scrolling:touch}
+.ftable{width:100%;min-width:820px;border-collapse:separate;border-spacing:0;font-size:14px;font-variant-numeric:tabular-nums}
+.ftable caption{text-align:left;font-size:14px;font-weight:600;color:var(--dark);padding:14px 16px;background:#fff}
+.ftable th,.ftable td{padding:13px 12px;text-align:center;border-bottom:1px solid #e4edf1}
+.ftable thead th{background:var(--dark);color:#fff;font-size:13px;font-weight:700;white-space:nowrap}
+.ftable th:first-child{position:sticky;left:0;z-index:1;text-align:left;min-width:180px;width:210px;box-shadow:2px 0 0 var(--line)}
+.ftable thead th:first-child{z-index:2;box-shadow:2px 0 0 var(--dark)}
+.ftable th.bname{font-size:13px;font-weight:700;background:#fff;color:var(--dark)}
+.ftable td.muted{text-align:left}
+.ftable:has(#fbody .muted){min-width:0}
+.ftable tr:last-child>*{border-bottom:0}
+.cell-boa{background:#e3f8ef;color:#116344;font-weight:700}
+.cell-ok{background:#fff6e0;color:#795300;font-weight:700}
+.cell-ruim{background:#fde8e8;color:#a4212a;font-weight:700}
+.legend{display:flex;gap:10px 20px;flex-wrap:wrap;font-size:12px;color:var(--gray);margin-top:12px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px}
+.guide{margin-top:24px;background:#edf6f8;box-shadow:none}
+.guide h2{font-size:18px;margin-bottom:10px}
+.guide p,.guide li{font-size:14px;color:#425e6e;line-height:1.65}
+.guide p+p{margin-top:10px}
+.guide ol{padding-left:22px;margin:12px 0}
+.guide li+li{margin-top:8px}
+.embed{display:block;width:100%;height:440px;border:1px solid var(--line);border-radius:18px;background:#e8f1f4}
+.map-link{display:inline-flex;align-items:center;min-height:44px;margin-top:8px;font-size:14px;font-weight:600}
+.src{display:flex;gap:14px;align-items:flex-start;background:#fff;border-radius:14px;padding:20px;text-decoration:none;color:var(--dark);border:1px solid var(--line);transition:border-color .15s ease,background .15s ease}
+.src:hover{border-color:var(--primary);background:#f0f9fb;color:var(--dark)}
+.src .ic{display:grid;place-items:center;flex:0 0 38px;min-height:38px;font-size:25px;line-height:1}
+.src b{display:block;font-size:16px;line-height:1.35;margin-bottom:6px}
+.src small{display:block;color:var(--gray);font-size:14px;line-height:1.5}
+.safety-note{border-left:3px solid var(--primary);background:#eaf4f6;border-radius:0 12px 12px 0;padding:18px 20px;margin-top:24px;font-size:14px;line-height:1.65;color:#425e6e}
+.faq details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:0 20px;margin-top:10px}
+.faq summary{font-weight:600;cursor:pointer;font-size:15px;padding:18px 0}
+.faq p{font-size:14px;line-height:1.7;padding-bottom:18px;color:var(--gray);max-width:900px}
+.site-footer{border-top:1px solid var(--line);background:#fff;color:var(--gray);font-size:13px}
+.footer-inner{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;padding-block:24px}
+.footer-links{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center}
+.footer-links a{display:inline-flex;align-items:center;min-height:44px}
+#asf-network-bar{position:static;max-width:1112px;margin:0 auto 24px;border-radius:14px}
+@media(max-width:1023px){.forecast-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.grid:not(.forecast-grid){grid-template-columns:repeat(2,minmax(0,1fr))}.card h3{min-height:0}.partner{grid-template-columns:1fr;gap:16px}.partner .btn{justify-self:start}.hero-copy{max-width:760px}}
+@media(max-width:599px){.header-inner,.nav-inner,.wrap,.footer-inner{padding-inline:16px}.header-inner{padding-top:16px;padding-bottom:26px}.topbar{gap:10px}.brand{gap:8px;font-size:12px}.brand-mark{width:40px;height:38px;font-size:14px}.language-switch{gap:2px;padding:3px}.language-switch a{padding:7px 10px;min-height:40px;font-size:12px}.hero-copy{margin-top:26px}.hero-copy h1{font-size:32px}.hero-copy p{font-size:15px}.nav-inner{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;padding:6px 8px}.section-nav a{font-size:12px;padding:9px 2px;min-width:0}.wrap{padding-top:20px}.forecast-section{margin-top:30px}.grid,.forecast-grid,.grid:not(.forecast-grid){grid-template-columns:minmax(0,1fr);gap:12px}.card{padding:20px}.big{font-size:42px}.partner{padding:20px}.partner h2{font-size:19px}.partner .btn{width:100%;white-space:normal}.section-title{font-size:23px}.section-sub{font-size:14px}.ftable th:first-child{min-width:150px;width:150px;max-width:150px}.ftable caption{font-size:13px}.ftable th,.ftable td{padding:12px 10px}.embed{height:360px}.src{padding:18px}.guide{padding:18px}.faq details{padding-inline:16px}.updated{font-size:12px}.footer-inner{gap:8px}.footer-links{column-gap:16px}#asf-network-bar{margin-inline:16px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
 </style>
-<style>.faq details{background:#fff;border-radius:14px;padding:14px 18px;margin:10px auto;max-width:860px;box-shadow:0 2px 10px rgba(14,36,57,.06);text-align:left}.faq summary{font-weight:700;cursor:pointer;font-size:14.5px}.faq p{font-size:14px;margin-top:8px;color:#5A6B7A}.faq h2{font-size:19px;margin:28px auto 12px;max-width:860px;text-align:left}</style>
 <!-- ========== SEO Padrão Google (rede ASF) ========== -->
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <meta name="googlebot" content="index, follow">
@@ -91,37 +148,76 @@ footer{text-align:center;font-size:12.5px;color:var(--gray);padding:24px;border-
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://acarolmourad-commits.github.io/thumbnails/asf-previsao.jpg">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1643806355443576" crossorigin="anonymous"></script>
-  <link rel="stylesheet" href="https://acarolmourad-commits.github.io/asf-app/asf-site-redesign.css">
 </head>
 <body>
-
-<header>
-<nav aria-label="Idioma / Language"><a href="./" lang="pt-BR" style="color:inherit">Português</a> · <a href="?lang=en" lang="en" style="color:inherit">English</a></nav>
+<a class="skip-link" href="#conteudo" data-en="Skip to forecasts">Pular para as previsões</a>
+<header class="site-header">
+<div class="header-inner">
+<div class="topbar">
+<a class="brand" href="https://asf.surf/?lang=pt-BR#forecast-home-card" data-en-href="https://asf.surf/?lang=en#forecast-home-card"><span class="brand-mark" aria-hidden="true">ASF</span><span data-en="Back to ASF">Voltar à ASF</span></a>
+<nav class="language-switch" aria-label="Idioma / Language"><a href="./" lang="pt-BR" hreflang="pt-BR" aria-current="page">Português</a><a href="?lang=en" lang="en" hreflang="en">English</a></nav>
+</div>
+<div class="hero-copy">
 <div class="tag" data-en="ASF · Forecast centre">ASF · Central de Previsões</div>
 <h1 data-en="Surf forecasts in one place">Todas as previsões de surf em um só lugar</h1>
 <p data-en="Modelled waves, wind and water temperatures for eight beaches, a seven-day outlook and an interactive map, supported by Surf Day Check.">Ondas, vento e temperatura da água — previsão de modelo para 8 praias, previsão de 7 dias e mapa interativo, com o apoio do Surf Day Check.</p>
+</div>
+</div>
 </header>
-<main class="wrap">
+<nav class="section-nav" aria-label="Seções da previsão" data-en-aria-label="Forecast sections">
+<div class="nav-inner">
+<a href="#agora" data-en="Now">Agora</a>
+<a href="#sete-dias" data-en="7 days">7 dias</a>
+<a href="#mapa" data-en="Map">Mapa</a>
+<a href="#fontes" data-en="Sources">Fontes</a>
+<a href="#faq" data-en="FAQ">Dúvidas</a>
+</div>
+</nav>
+<main class="wrap" id="conteudo" tabindex="-1">
 
 <!-- Parceiro oficial -->
-<div class="partner">
-<div style="font-size:11px;letter-spacing:2px;text-transform:uppercase;opacity:.85" data-en="🤝 Official ASF partner">🤝 Parceiro oficial ASF</div>
-<h2 data-en="🌊 Surf Day Check forecasts">🌊 Surf Day Check — consulta de previsões</h2>
+<aside class="partner" aria-labelledby="parceiro-titulo">
+<div class="partner-copy">
+<div class="tag" data-en="🤝 Official ASF partner">🤝 Parceiro oficial ASF</div>
+<h2 id="parceiro-titulo" data-en="🌊 Surf Day Check forecasts">🌊 Surf Day Check — consulta de previsões</h2>
 <p data-en="Check Surf Day Check for forecasts, data times and access details before leaving home.">Consulte a previsão no Surf Day Check. Confira no serviço os horários dos dados e as condições de acesso antes de sair de casa.</p>
-<a class="btn" href="https://app.surfdaycheck.com.br/auth" target="_blank" rel="noopener" data-en="Open Surf Day Check →">Abrir Surf Day Check →</a>
 </div>
+<a class="btn" href="https://app.surfdaycheck.com.br/auth" target="_blank" rel="noopener" data-en="Open Surf Day Check →">Abrir Surf Day Check →</a>
+</aside>
 
 <!-- Condições de referência transferidas da home ASF -->
 
 
 <!-- Previsão de modelo: Open-Meteo -->
-<h2 class="section-title" data-en="📡 Current forecast for eight beaches in São Paulo">📡 Condições agora — 8 praias de SP</h2>
-<p class="section-sub" data-en="Wave height, period, direction, wind and water temperature come from Open-Meteo models. These are forecasts for nearby marine grid cells, not measurements at the beach. This page checks every 15 minutes while visible and when reopened after that interval. Models update on their own schedules.">Altura, período e direção das ondas, vento e temperatura da água — previsão de modelo (Open-Meteo), não medição local. Pontos aproximados; a API seleciona uma célula marinha que pode diferir da praia. Nova consulta a cada 15 minutos enquanto a página está visível e ao retornar após esse intervalo; os modelos têm frequência própria de atualização.</p>
-<div class="grid" id="grid"><p class="muted">Consultando previsão de modelo…</p></div>
-<p class="updated" id="updated-now"></p>
+<section class="forecast-section" id="agora" aria-labelledby="agora-titulo">
+<h2 class="section-title" id="agora-titulo" data-en="📡 Current forecast for eight beaches in São Paulo">📡 Condições agora — 8 praias de SP</h2>
+<p class="section-sub" data-en="Waves, wind and water temperature. Model forecasts from Open-Meteo, not measurements at the beach.">Ondas, vento e temperatura da água. Previsão de modelo do Open-Meteo, não medição na praia.</p>
+<details class="model-notes"><summary data-en="About the data and updates">Sobre os dados e a atualização</summary><p data-en="Locations are approximate: the API selects a nearby marine grid cell that may differ from the beach. This page checks every 15 minutes while visible and when reopened after that interval. Models update on their own schedules. Forecast times use America/Sao_Paulo (Brasília time).">Pontos aproximados: a API seleciona uma célula marinha que pode diferir da praia. Nova consulta a cada 15 minutos enquanto a página está visível e ao retornar após esse intervalo; os modelos têm frequência própria de atualização. Os horários das previsões usam America/Sao_Paulo (horário de Brasília).</p></details>
+<p class="updated" id="updated-now" role="status" aria-live="polite" aria-atomic="true"></p>
+<div class="grid forecast-grid" id="grid" aria-busy="true"><p class="empty-state" data-en="Checking model forecast…">Consultando previsão de modelo…</p></div>
+</section>
 
-<section class="card" aria-labelledby="comparar-previsao" style="margin:20px 0">
-  <h2 id="comparar-previsao" tabindex="-1" style="scroll-margin-top:5rem" data-en="How to compare two wave forecasts">Como comparar duas previsões de ondas</h2>
+<!-- Previsão 7 dias -->
+<section class="forecast-section" id="sete-dias" aria-labelledby="sete-dias-titulo">
+<h2 class="section-title" id="sete-dias-titulo" data-en="📅 Seven-day forecast — maximum wave height">📅 Previsão de 7 dias — altura máxima das ondas</h2>
+<p class="section-sub" data-en="Compare daily maximums in metres. These values do not describe a specific time of day.">Compare as máximas de cada dia, em metros. Esses valores não representam um horário específico.</p>
+<p class="table-hint" id="table-hint" data-en="On smaller screens, swipe the table sideways to see all seven days. The beach name stays visible.">No celular, deslize a tabela para os lados para ver os 7 dias. O nome da praia permanece visível.</p>
+<div class="table-scroll" tabindex="0" role="region" aria-labelledby="sete-dias-titulo" aria-describedby="table-hint">
+<table class="ftable" id="ftable">
+<caption data-en="Daily maximum wave height (m)">Altura máxima diária das ondas (m)</caption>
+<thead><tr id="fhead"><th scope="col" data-en="Beach">Praia</th></tr></thead>
+<tbody id="fbody"><tr><td class="muted" style="padding:16px" data-en="Loading forecast…">Carregando previsão…</td></tr></tbody>
+</table>
+</div>
+<div class="legend">
+<span><i style="background:#116344" aria-hidden="true"></i><span data-en="height below 0.8 m">altura abaixo de 0,8 m</span></span>
+<span><i style="background:#795300" aria-hidden="true"></i><span data-en="height from 0.8 to under 1.5 m">altura de 0,8 a menos de 1,5 m</span></span>
+<span><i style="background:#a4212a" aria-hidden="true"></i><span data-en="height of 1.5 m or more">altura a partir de 1,5 m</span></span>
+</div>
+</section>
+
+<section class="card guide" aria-labelledby="comparar-previsao">
+  <h2 id="comparar-previsao" tabindex="-1" data-en="How to compare two wave forecasts">Como comparar duas previsões de ondas</h2>
   <p data-en="Start with the same beach, day and local time. A daily maximum is not a forecast for the specific time you plan to arrive.">Comece pela mesma praia, data e hora local. A maior altura do dia não é a previsão da hora em que você pretende chegar.</p>
   <ol>
     <li data-en="Match times and units: compare wave height in metres, period in seconds, and wind using the same unit in both sources.">Iguale os horários e as unidades: compare altura em metros, período em segundos e vento na mesma unidade nas duas fontes.</li>
@@ -131,30 +227,19 @@ footer{text-align:center;font-size:12.5px;color:var(--gray);padding:24px;border-
   <p><a href="https://alerta.asf.surf/#faq" hreflang="pt-BR" data-en="See what to check at the beach in ASF Alerta (Portuguese)">Veja o que conferir na praia no ASF Alerta</a>. <span data-en="A forecast is not a safety advisory. Follow lifeguard guidance and observe actual conditions.">Previsão não é aviso de segurança. Observe as condições na praia e siga a orientação dos guarda-vidas.</span></p>
 </section>
 
-<!-- Previsão 7 dias -->
-<h2 class="section-title" data-en="📅 Seven-day forecast — maximum wave height">📅 Previsão de 7 dias — altura máxima das ondas</h2>
-<p class="section-sub" data-en="Compare the next few days when planning your session.">Compare os próximos dias e escolha a melhor janela para a sua sessão.</p>
-<div class="table-scroll">
-<table class="ftable" id="ftable">
-<thead><tr id="fhead"><th>Praia</th></tr></thead>
-<tbody id="fbody"><tr><td class="muted" style="padding:16px">Carregando previsão…</td></tr></tbody>
-</table>
-</div>
-<div class="legend">
-<span><i style="background:#0B8A5F"></i><span data-en="height below 0.8 m">altura abaixo de 0,8 m</span></span>
-<span><i style="background:#9A6B00"></i><span data-en="height from 0.8 to under 1.5 m">altura de 0,8 a menos de 1,5 m</span></span>
-<span><i style="background:#B42318"></i><span data-en="height of 1.5 m or more">altura a partir de 1,5 m</span></span>
-</div>
-
 <!-- Mapa interativo de vento e ondas -->
-<h2 class="section-title" data-en="🗺️ Interactive wind and wave map">🗺️ Mapa interativo de vento e ondas</h2>
+<section class="forecast-section" id="mapa" aria-labelledby="mapa-titulo">
+<h2 class="section-title" id="mapa-titulo" data-en="🗺️ Interactive wind and wave map">🗺️ Mapa interativo de vento e ondas</h2>
 <p class="section-sub" data-en="Drag to explore the coast. Select a beach to see wind, waves and gusts.">Arraste para explorar a costa. Clique em uma praia para ver vento, ondas e rajadas.</p>
 <iframe class="embed" width="100%" height="380" loading="lazy" title="Mapa Windy — previsão de vento e ondas"
 src="https://embed.windy.com/embed2.html?lat=-23.70&lon=-45.40&detailLat=-23.80&detailLon=-45.56&width=650&height=380&zoom=9&level=surface&overlay=waves&product=ecmwfWaves&menu=&message=&marker=&calendar=now&pressure=&type=map&location=coordinates&detail=true&metricWind=km%2Fh&metricTemp=%C2%B0C&radarRange=-1"
-frameborder="0"></iframe>
+></iframe>
+<a class="map-link" href="https://www.windy.com/-23.802/-45.556?waves,-23.802,-45.556,9" target="_blank" rel="noopener" data-en="Open the full map in Windy ↗">Abrir o mapa completo no Windy ↗</a>
+</section>
 
 <!-- Outras fontes gratuitas -->
-<h2 class="section-title" data-en="🌐 Other forecast sources">🌐 Outras fontes de previsão</h2>
+<section class="forecast-section" id="fontes" aria-labelledby="fontes-titulo">
+<h2 class="section-title" id="fontes-titulo" data-en="🌐 Other forecast sources">🌐 Outras fontes de previsão</h2>
 <p class="section-sub" data-en="Compare several models before choosing your surf spot.">Compare previsões de diferentes modelos antes de decidir o pico.</p>
 <div class="grid">
 <a class="src" href="https://app.surfdaycheck.com.br/auth" target="_blank" rel="noopener"><span class="ic">🌊</span><span><b>Surf Day Check</b><small data-en="Forecasts · ASF partner">Previsões · parceiro ASF</small></span></a>
@@ -164,9 +249,11 @@ frameborder="0"></iframe>
 <a class="src" href="https://www.surf-forecast.com/" target="_blank" rel="noopener"><span class="ic">📈</span><span><b>Surf-Forecast</b><small data-en="Swell, wind and tides by beach">Swell, vento e maré por praia</small></span></a>
 <a class="src" href="https://open-meteo.com/" target="_blank" rel="noopener"><span class="ic">🛰️</span><span><b>Open-Meteo</b><small data-en="Weather model data; check the terms of use">Dados de modelos meteorológicos; consulte os termos de uso</small></span></a>
 </div>
+</section>
 
 <!-- Ferramentas ASF relacionadas -->
-<h2 class="section-title" data-en="🧰 Plan the rest of your session">🧰 Complete seu planejamento</h2>
+<section class="forecast-section" id="planejamento" aria-labelledby="planejamento-titulo">
+<h2 class="section-title" id="planejamento-titulo" data-en="🧰 Plan the rest of your session">🧰 Complete seu planejamento</h2>
 <p class="section-sub" data-en="ASF tools to use alongside the forecast.">Ferramentas da ASF que combinam com a previsão.</p>
 <div class="grid">
 <a class="src" href="https://pam.marinha.mil.br/tabuamares/tabuamares.html" target="_blank" rel="noopener"><span class="ic">🌙</span><span><b data-en="Brazilian Navy tide tables">Tábua de Marés — Marinha</b><small data-en="Times and heights by station; check the date and time zone">Horários e alturas por estação; confira a data e o fuso</small></span></a>
@@ -178,19 +265,24 @@ frameborder="0"></iframe>
 <a class="src" href="https://alerta.asf.surf/#faq" hreflang="pt-BR"><span class="ic" aria-hidden="true">📋</span><span><b data-en="ASF Alerta safety FAQ (in Portuguese)">Perguntas de segurança no ASF Alerta</b><small data-en="Check signs and ask lifeguards at the beach; forecasts do not assess safety.">Confira a sinalização e consulte os guarda-vidas na praia. A previsão não avalia a segurança.</small></span></a>
 </div>
 
-<p class="muted" style="margin-top:20px">💡 <strong data-en="Tip:">Dica:</strong> <span data-en="The colours describe wave height only. Currents, wind, period and local conditions also matter. Observe the sea for 10–15 minutes when you arrive. If in doubt, stay out.">As faixas indicam apenas altura, não segurança ou adequação ao nível da surfista. Correntes, vento, período e condições locais também importam. Nenhuma previsão substitui a observação do mar. Chegue na praia, observe por 10–15 minutos e, na dúvida, não entre. 🌊</span></p>
-</main>
-<footer>🌊 ASF — Associação Surf Feminino · <a href="https://asf.surf/?lang=pt-BR#forecast-home-card" data-en-href="https://asf.surf/?lang=en#forecast-home-card" style="color:var(--primary)" data-en="Main app">App principal</a> · <a href="https://acarolmourad-commits.github.io/asf-app/aprender/correntes-de-retorno-seguranca.html" style="color:var(--primary)" data-en="Safety guide">Guia de segurança</a></footer>
+<p class="safety-note">💡 <strong data-en="Tip:">Dica:</strong> <span data-en="The colours describe wave height only, not safety or suitability for your ability. Currents, wind, period and local conditions also matter. No forecast replaces observing the sea. Observe for 10–15 minutes when you arrive. If in doubt, stay out.">As faixas indicam apenas altura, não segurança ou adequação ao nível da surfista. Correntes, vento, período e condições locais também importam. Nenhuma previsão substitui a observação do mar. Chegue na praia, observe por 10–15 minutos e, na dúvida, não entre. 🌊</span></p>
+</section>
 <script>
 const english = new URLSearchParams(location.search).get('lang') === 'en';
 const label = (pt, en) => english ? en : pt;
+document.querySelectorAll('.language-switch a').forEach(el => {
+  if (el.lang === (english ? 'en' : 'pt-BR')) el.setAttribute('aria-current', 'page');
+  else el.removeAttribute('aria-current');
+});
 if (english) {
   document.documentElement.lang = 'en';
   document.title = 'ASF Surf Forecast — Waves and wind for eight beaches';
   document.addEventListener('DOMContentLoaded', () => {
     document.querySelectorAll('[data-en]').forEach(el => { el.textContent = el.dataset.en; });
     document.querySelectorAll('a[data-en-href]').forEach(el => { el.href = el.dataset.enHref; });
-    document.querySelector('iframe.embed').title = 'Windy wind and wave forecast map';
+    document.querySelectorAll('[data-en-aria-label]').forEach(el => { el.setAttribute('aria-label', el.dataset.enAriaLabel); });
+    const map = document.querySelector('iframe.embed');
+    if (map) map.title = 'Windy wind and wave forecast map';
   });
 }
 const praias=[
@@ -219,8 +311,9 @@ function modelTime(value){return typeof value==='string'&&/^\d{4}-\d{2}-\d{2}T\d
 function refreshForecast(){
  if(refreshInFlight||document.hidden||Date.now()-lastAttempt<15*60*1000)return;
  refreshInFlight=true;lastAttempt=Date.now();diasHeader=false;
- grid.innerHTML=label('<p class="muted">Consultando previsão de modelo…</p>','<p class="muted">Checking model forecast…</p>');
- fbody.innerHTML='';fhead.innerHTML=label('<th>Praia</th>','<th>Beach</th>');
+ grid.setAttribute('aria-busy','true');
+ grid.innerHTML=label('<p class="empty-state">Consultando previsão de modelo…</p>','<p class="empty-state">Checking model forecast…</p>');
+ fbody.innerHTML='';fhead.innerHTML=label('<th scope="col">Praia</th>','<th scope="col">Beach</th>');
  document.getElementById('updated-now').textContent=label('Consulta em andamento','Checking forecast');
 
 
@@ -237,15 +330,15 @@ Promise.all(praias.map(p=>{
     const wind=numeric(cc.wind_speed_10m), wdir=numeric(cc.wind_direction_10m), gust=numeric(cc.wind_gusts_10m);
     const cls=clsFor(h), lbl=lblFor(h);
     const beachName = english ? r.p.nome.replace(/^Região de (.+)$/, '$1 area') : r.p.nome;
-    if(h!==null)grid.insertAdjacentHTML('beforeend',`<div class="card"><h2>🏖️ ${beachName}</h2><div class="big">${h!=null?h.toFixed(1)+' m':'—'}</div><div class="muted">${label('ondas · período','waves · period')} ${per!=null?per.toFixed(0)+' s':'—'} · ${label('direção','direction')} ${dir!=null?dirCompass(dir):'—'}</div><div class="meta">${sst!=null?`<span>🌡️ ${label('água','water')} ${sst.toFixed(1)}°C</span>`:''}${wind!=null?`<span>💨 ${wind.toFixed(0)} km/h ${wdir!=null?dirCompass(wdir):''}</span>`:''}${gust!=null?`<span>🌬️ ${label('rajadas','gusts')} ${gust.toFixed(0)} km/h</span>`:''}</div><span class="badge ${cls}">${lbl}</span><p class="muted">${label('Horário da previsão de ondas','Wave forecast time')}: ${modelTime(cur.time)} (America/Sao_Paulo). ${label('Vento','Wind')}: ${modelTime(cc.time)}. ${label('Não é medição local.','Model forecast, not a local observation.')}</p></div>`);
+    if(h!==null)grid.insertAdjacentHTML('beforeend',`<article class="card"><h3>🏖️ ${beachName}</h3><div class="big">${h!=null?h.toFixed(1)+' m':'—'}</div><div class="muted">${label('ondas · período','waves · period')} ${per!=null?per.toFixed(0)+' s':'—'} · ${label('direção','direction')} ${dir!=null?dirCompass(dir):'—'}</div><div class="meta">${sst!=null?`<span>🌡️ ${label('água','water')} ${sst.toFixed(1)}°C</span>`:''}${wind!=null?`<span>💨 ${wind.toFixed(0)} km/h ${wdir!=null?dirCompass(wdir):''}</span>`:''}${gust!=null?`<span>🌬️ ${label('rajadas','gusts')} ${gust.toFixed(0)} km/h</span>`:''}</div><span class="badge ${cls}">${lbl}</span><details class="card-details"><summary>${label('Horários da previsão','Forecast times')}</summary><p class="muted">${label('Horário da previsão de ondas','Wave forecast time')}: ${modelTime(cur.time)} (America/Sao_Paulo). ${label('Vento','Wind')}: ${modelTime(cc.time)}. ${label('Não é medição local.','Model forecast, not a local observation.')}</p></details></article>`);
 
     const d=r.m.daily;
     if(d&&Array.isArray(d.time)&&Array.isArray(d.wave_height_max)&&d.time.length===d.wave_height_max.length&&d.wave_height_max.some(validHeight)){
       if(!diasHeader){
         diasHeader=true;
-        d.time.forEach(t=>{const dt=new Date(t+'T12:00:00');fhead.insertAdjacentHTML('beforeend',`<th>${DIAS[dt.getDay()]} ${dt.getDate()}/${dt.getMonth()+1}</th>`);});
+        d.time.forEach(t=>{const dt=new Date(t+'T12:00:00');fhead.insertAdjacentHTML('beforeend',`<th scope="col">${DIAS[dt.getDay()]} ${dt.getDate()}/${dt.getMonth()+1}</th>`);});
       }
-      let row=`<tr><td class="bname">${beachName}</td>`;
+      let row=`<tr><th class="bname" scope="row">${beachName}</th>`;
       d.wave_height_max.forEach(value=>{
         const hh=validHeight(value)?value:null;
         const c=hh==null?'':hh<0.8?'cell-boa':hh<1.5?'cell-ok':'cell-ruim';
@@ -256,7 +349,7 @@ Promise.all(praias.map(p=>{
     }
   });
   const currentCount=grid.children.length, dailyCount=fbody.children.length;
-  if(!grid.children.length)grid.innerHTML=label('<p class="muted">Não foi possível carregar agora. Tente novamente.</p>','<p class="muted">Forecast unavailable. Please try again.</p>');
+  if(!grid.children.length)grid.innerHTML=label('<p class="empty-state">Não foi possível carregar agora. Tente novamente.</p>','<p class="empty-state">Forecast unavailable. Please try again.</p>');
   if(!fbody.children.length)fbody.innerHTML=label('<tr><td class="muted" style="padding:16px">Previsão indisponível no momento.</td></tr>','<tr><td class="muted" style="padding:16px">Forecast currently unavailable.</td></tr>');
   const checkedAt=new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit',timeZone:'America/Sao_Paulo'});
   const status = document.getElementById('updated-now');
@@ -272,22 +365,34 @@ Promise.all(praias.map(p=>{
     );
   }
 
-}).finally(()=>{refreshInFlight=false;});
+}).finally(()=>{refreshInFlight=false;grid.setAttribute('aria-busy','false');});
 }
 refreshForecast();
 window.addEventListener('focus',refreshForecast);
 document.addEventListener('visibilitychange',refreshForecast);
 setInterval(refreshForecast,60*1000);
 </script>
-<section class="faq">
-<h2 data-en="Frequently asked questions">Perguntas frequentes</h2>
+<section class="forecast-section faq" id="faq" aria-labelledby="faq-titulo">
+<h2 class="section-title" id="faq-titulo" data-en="Frequently asked questions">Perguntas frequentes</h2>
 <details><summary data-en="How does the ASF forecast work?">Como funciona a previsão de surf da ASF?</summary><p data-en="The centre uses Open-Meteo marine and weather models for wave height, period, direction, wind, gusts and water temperature at eight São Paulo beaches, with a seven-day outlook.">A central usa dados de modelos do Open-Meteo (marine + forecast) para mostrar altura, período e direção das ondas, vento, rajadas e temperatura da água em 8 praias do litoral norte de SP, com previsão de 7 dias.</p></details>
 <details><summary data-en="What does wave period mean?">O que significa o período da onda na previsão?</summary><p data-en="Period is the time between waves in seconds. Longer periods often indicate more organised groundswell, while short periods often reflect local wind waves.">O período é o intervalo entre ondas, em segundos. Períodos acima de 10-12s indicam swell de fundo, com ondas mais organizadas e potentes; abaixo de 8s costuma ser marol local gerado por vento.</p></details>
 <details><summary data-en="Which sources cover São Paulo’s north coast?">Qual a melhor fonte de previsão de surf para o litoral norte de SP?</summary><p data-en="Alongside ASF Forecast (Open-Meteo), consult Surf Day Check, Windy and Windguru. Compare times, models and limitations. Agreement between sources does not guarantee safe conditions.">Além da ASF Previsão (Open-Meteo), Surf Day Check, Windy e Windguru oferecem outras consultas de previsão. Compare horários, modelos e limitações; concordância entre fontes não garante condições seguras.</p></details>
 <details><summary data-en="What is the water temperature on São Paulo’s north coast?">Qual a temperatura da água no litoral norte de SP?</summary><p data-en="Water temperature ranges from around 19°C in winter to 26°C in summer. Check the current model forecast for your beach before choosing what to wear.">Varia entre cerca de 19°C no inverno e 26°C no verão. No inverno, recomenda-se roupa de neoprene 3/2mm; no verão, lycra ou short já costumam bastar.</p></details>
 </section>
-<footer style="text-align:center;padding:18px 12px;font-size:12px;color:#567;background:transparent">ASF — Associação de Surf Feminino · <a href="https://acarolmourad-commits.github.io/asf-app/privacidade.html" style="color:#00A8CC" data-en="Privacy">Privacidade</a> · <a href="https://acarolmourad-commits.github.io/asf-app/cookies.html" style="color:#00A8CC">Cookies</a> · <a href="https://acarolmourad-commits.github.io/asf-app/termos-de-uso.html" style="color:#00A8CC" data-en="Terms">Termos</a></footer>
+</main>
+<footer class="site-footer">
+<div class="footer-inner">
+<p>ASF — Associação de Surf Feminino</p>
+<div class="footer-links">
+<a href="https://asf.surf/?lang=pt-BR#forecast-home-card" data-en-href="https://asf.surf/?lang=en#forecast-home-card" data-en="Main app">App principal</a>
+<a href="https://acarolmourad-commits.github.io/asf-app/aprender/correntes-de-retorno-seguranca.html" data-en="Safety guide">Guia de segurança</a>
+<a href="https://acarolmourad-commits.github.io/asf-app/privacidade.html" data-en="Privacy">Privacidade</a>
+<a href="https://acarolmourad-commits.github.io/asf-app/cookies.html">Cookies</a>
+<a href="https://acarolmourad-commits.github.io/asf-app/termos-de-uso.html" data-en="Terms">Termos</a>
+</div>
+</div>
+</footer>
 <script src="https://acarolmourad-commits.github.io/asf-app/asf-network.js" defer></script>
-  <script src="https://acarolmourad-commits.github.io/asf-app/asf-redesign.js" defer></script>
 </body>
 </html>
+
