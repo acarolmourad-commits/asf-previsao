@@ -69,8 +69,7 @@ a,button,summary{touch-action:manipulation}
 .badge{display:block;width:fit-content;max-width:100%;font-size:12px;font-weight:700;line-height:1.45;padding:5px 9px;border-radius:8px;margin:10px 0 14px}
 .boa{background:#e3f8ef;color:#116344}.ok{background:#fff6e0;color:#795300}.ruim{background:#fde8e8;color:#a4212a}
 .card-details{margin-top:auto;padding-top:12px;border-top:1px solid var(--line)}
-.card-details summary{font-size:13px;cursor:pointer;color:var(--gray);padding-block:4px}
-.card-details p{margin-top:8px;overflow-wrap:anywhere}
+.card-details p+p{margin-top:4px}
 .updated{font-size:13px;color:var(--gray);background:#edf5f7;border-left:3px solid var(--primary);padding:12px 14px;margin-bottom:18px;border-radius:0 8px 8px 0}
 .empty-state{grid-column:1/-1;padding:28px;border:1px dashed #b9cfd8;border-radius:14px;background:#fff;color:var(--gray);font-size:15px}
 .partner{margin-top:24px;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:24px;background:linear-gradient(110deg,#103347,#07586c);color:#fff;border-radius:18px;padding:22px 24px}
@@ -167,7 +166,7 @@ a,button,summary{touch-action:manipulation}
 </header>
 <nav class="section-nav" aria-label="Seções da previsão" data-en-aria-label="Forecast sections">
 <div class="nav-inner">
-<a href="#agora" data-en="Now">Agora</a>
+<a href="#agora" data-en="By time">Horários</a>
 <a href="#sete-dias" data-en="7 days">7 dias</a>
 <a href="#mapa" data-en="Map">Mapa</a>
 <a href="#fontes" data-en="Sources">Fontes</a>
@@ -183,9 +182,9 @@ a,button,summary{touch-action:manipulation}
 
 <!-- Previsão de modelo: Open-Meteo -->
 <section class="forecast-section" id="agora" aria-labelledby="agora-titulo">
-<h2 class="section-title" id="agora-titulo" data-en="📡 Current forecast for eight beaches in São Paulo">📡 Condições agora — 8 praias de SP</h2>
+<h2 class="section-title" id="agora-titulo" data-en="📡 Time-specific forecast for eight beaches in São Paulo">📡 Previsão por horário — 8 praias de SP</h2>
 <p class="section-sub" data-en="Waves, wind and water temperature. Model forecasts from Open-Meteo, not measurements at the beach.">Ondas, vento e temperatura da água. Previsão de modelo do Open-Meteo, não medição na praia.</p>
-<details class="model-notes"><summary data-en="About the data and updates">Sobre os dados e a atualização</summary><p data-en="Locations are approximate: the API selects a nearby marine grid cell that may differ from the beach. This page checks every 15 minutes while visible and when reopened after that interval. Models update on their own schedules. Forecast times use America/Sao_Paulo (Brasília time).">Pontos aproximados: a API seleciona uma célula marinha que pode diferir da praia. Nova consulta a cada 15 minutos enquanto a página está visível e ao retornar após esse intervalo; os modelos têm frequência própria de atualização. Os horários das previsões usam America/Sao_Paulo (horário de Brasília).</p></details>
+<details class="model-notes"><summary data-en="About the data and updates">Sobre os dados e a atualização</summary><p data-en="Locations are approximate: the API selects a nearby marine grid cell that may differ from the beach. This page checks every 15 minutes while visible and when reopened after that interval. Models update on their own schedules. Forecast times use America/Sao_Paulo (Brasília time).">Pontos aproximados: a API seleciona uma célula marinha que pode diferir da praia. Nova consulta a cada 15 minutos enquanto a página está visível e ao retornar após esse intervalo; os modelos têm frequência própria de atualização. Os horários das previsões usam America/Sao_Paulo (horário de Brasília).</p><p data-en="Each check shows only forecasts with a confirmed interval that includes the time of the check. If an interval ends while a card is still displayed, the card shows “interval has ended” until the next check. The interval does not say when the model was run or whether conditions are safe.">Cada consulta mostra apenas previsões com um intervalo confirmado que inclui a hora da consulta. Se o intervalo terminar enquanto o cartão estiver na tela, aparece “intervalo encerrado” até a próxima consulta. O intervalo não indica quando o modelo foi atualizado nem se o mar está seguro.</p></details>
 <p class="updated" id="updated-now" role="status" aria-live="polite" aria-atomic="true"></p>
 <div class="grid forecast-grid" id="grid" aria-busy="true"><p class="empty-state" data-en="Checking model forecast…">Consultando previsão de modelo…</p></div>
 </section>
@@ -203,13 +202,13 @@ a,button,summary{touch-action:manipulation}
 <!-- Previsão 7 dias -->
 <section class="forecast-section" id="sete-dias" aria-labelledby="sete-dias-titulo">
 <h2 class="section-title" id="sete-dias-titulo" data-en="📅 Seven-day forecast — maximum wave height">📅 Previsão de 7 dias — altura máxima das ondas</h2>
-<p class="section-sub" data-en="Compare daily maximums in metres. These values do not describe a specific time of day.">Compare as máximas de cada dia, em metros. Esses valores não representam um horário específico.</p>
+<p class="section-sub" data-en="Compare daily maximums in metres from today through six days from now, in Brasília time. A dash means no forecast for that date. Daily maximums do not describe a specific time of day.">Compare as máximas em metros de hoje até os próximos 6 dias, no horário de Brasília. O traço indica ausência de previsão para aquela data. As máximas diárias não representam um horário específico.</p>
 <p class="table-hint" id="table-hint" data-en="On smaller screens, swipe the table sideways to see all seven days. The beach name stays visible.">No celular, deslize a tabela para os lados para ver os 7 dias. O nome da praia permanece visível.</p>
 <div class="table-scroll" tabindex="0" role="region" aria-labelledby="sete-dias-titulo" aria-describedby="table-hint">
 <table class="ftable" id="ftable">
 <caption data-en="Daily maximum wave height (m)">Altura máxima diária das ondas (m)</caption>
 <thead><tr id="fhead"><th scope="col" data-en="Beach">Praia</th></tr></thead>
-<tbody id="fbody"><tr><td class="muted" style="padding:16px" data-en="Loading forecast…">Carregando previsão…</td></tr></tbody>
+<tbody id="fbody" aria-busy="true"><tr><td class="muted" style="padding:16px" data-en="Loading forecast…">Carregando previsão…</td></tr></tbody>
 </table>
 </div>
 <div class="legend">
@@ -310,66 +309,150 @@ function numeric(v){return Number.isFinite(v)?v:null;}
 const grid=document.getElementById('grid');grid.innerHTML='';
 const fbody=document.getElementById('fbody');fbody.innerHTML='';
 const fhead=document.getElementById('fhead');
-let diasHeader=false, refreshInFlight=false, lastAttempt=0;
-function modelTime(value){return typeof value==='string'&&/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(value)?value.replace('T',' '):label('horário indisponível','time unavailable');}
-function refreshForecast(){
- if(refreshInFlight||document.hidden||Date.now()-lastAttempt<15*60*1000)return;
- refreshInFlight=true;lastAttempt=Date.now();diasHeader=false;
- grid.setAttribute('aria-busy','true');
- grid.innerHTML=label('<p class="empty-state">Consultando previsão de modelo…</p>','<p class="empty-state">Checking model forecast…</p>');
- fbody.innerHTML='';fhead.innerHTML=label('<th scope="col">Praia</th>','<th scope="col">Beach</th>');
- document.getElementById('updated-now').textContent=label('Consulta em andamento','Checking forecast');
+const TZ='America/Sao_Paulo';
+const DAY=86400000;
+const dateInSaoPaulo=new Intl.DateTimeFormat('en-CA',{timeZone:TZ,year:'numeric',month:'2-digit',day:'2-digit'});
+const timeInSaoPaulo=new Intl.DateTimeFormat('pt-BR',{timeZone:TZ,hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
+const status=document.getElementById('updated-now');
+let refreshInFlight=false, lastAttempt=0, snapshot=null, slotExpiryTimer=null;
 
-
-Promise.all(praias.map(p=>{
-  const marine=fetchData(`https://marine-api.open-meteo.com/v1/marine?latitude=${p.lat}&longitude=${p.lon}&cell_selection=sea&current=wave_height,wave_period,wave_direction,sea_surface_temperature&daily=wave_height_max,wave_period_max,wave_direction_dominant&timezone=America/Sao_Paulo`);
-  const clima=fetchData(`https://api.open-meteo.com/v1/forecast?latitude=${p.lat}&longitude=${p.lon}&current=wind_speed_10m,wind_direction_10m,wind_gusts_10m,temperature_2m&timezone=America/Sao_Paulo`);
-  return Promise.allSettled([marine,clima]).then(([m,c])=>m.status==='fulfilled'?{p,m:m.value,c:c.status==='fulfilled'?c.value:null}:null);
-})).then(rs=>{
-  grid.innerHTML='';
-  rs.forEach(r=>{
-    if(!r)return;
-    const cur=r.m.current||{}, cc=(r.c&&r.c.current)||{};
-    const h=validHeight(cur.wave_height)?cur.wave_height:null, per=numeric(cur.wave_period), dir=numeric(cur.wave_direction), sst=numeric(cur.sea_surface_temperature);
-    const wind=numeric(cc.wind_speed_10m), wdir=numeric(cc.wind_direction_10m), gust=numeric(cc.wind_gusts_10m);
-    const cls=clsFor(h), lbl=lblFor(h);
-    const beachName = english ? r.p.nome.replace(/^Região de (.+)$/, '$1 area') : r.p.nome;
-    if(h!==null)grid.insertAdjacentHTML('beforeend',`<article class="card"><h3>🏖️ ${beachName}</h3><div class="big">${h!=null?h.toFixed(1)+' m':'—'}</div><div class="muted">${label('ondas · período','waves · period')} ${per!=null?per.toFixed(0)+' s':'—'} · ${label('direção','direction')} ${dir!=null?dirCompass(dir):'—'}</div><div class="meta">${sst!=null?`<span>🌡️ ${label('água','water')} ${sst.toFixed(1)}°C</span>`:''}${wind!=null?`<span>💨 ${wind.toFixed(0)} km/h ${wdir!=null?dirCompass(wdir):''}</span>`:''}${gust!=null?`<span>🌬️ ${label('rajadas','gusts')} ${gust.toFixed(0)} km/h</span>`:''}</div><span class="badge ${cls}">${lbl}</span><details class="card-details"><summary>${label('Horários da previsão','Forecast times')}</summary><p class="muted">${label('Horário da previsão de ondas','Wave forecast time')}: ${modelTime(cur.time)} (America/Sao_Paulo). ${label('Vento','Wind')}: ${modelTime(cc.time)}. ${label('Não é medição local.','Model forecast, not a local observation.')}</p></details></article>`);
-
-    const d=r.m.daily;
-    if(d&&Array.isArray(d.time)&&Array.isArray(d.wave_height_max)&&d.time.length===d.wave_height_max.length&&d.wave_height_max.some(validHeight)){
-      if(!diasHeader){
-        diasHeader=true;
-        d.time.forEach(t=>{const dt=new Date(t+'T12:00:00');fhead.insertAdjacentHTML('beforeend',`<th scope="col">${DIAS[dt.getDay()]} ${dt.getDate()}/${dt.getMonth()+1}</th>`);});
-      }
-      let row=`<tr><th class="bname" scope="row">${beachName}</th>`;
-      d.wave_height_max.forEach(value=>{
-        const hh=validHeight(value)?value:null;
-        const c=hh==null?'':hh<0.8?'cell-boa':hh<1.5?'cell-ok':'cell-ruim';
-        row+=`<td class="${c}">${hh!=null?hh.toFixed(1):'—'}</td>`;
-      });
-      row+='</tr>';
-      fbody.insertAdjacentHTML('beforeend',row);
-    }
+function saoPauloDay(ms){
+  const parts=Object.fromEntries(dateInSaoPaulo.formatToParts(ms).map(({type,value})=>[type,value]));
+  return parts.year+'-'+parts.month+'-'+parts.day;
+}
+function modelSlot(data, checkedAt){
+  const current=data?.current, raw=current?.time, offset=data?.utc_offset_seconds, interval=current?.interval;
+  if(data?.timezone!==TZ||typeof raw!=='string'||!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(raw)||
+     !Number.isInteger(offset)||Math.abs(offset)>14*3600||!Number.isInteger(interval)||interval<=0||interval>86400)return null;
+  const wall=Date.parse(raw+':00Z');
+  if(!Number.isFinite(wall)||new Date(wall).toISOString().slice(0,16)!==raw)return null;
+  // The API returns the model slot start plus its step in seconds, not when the model ran.
+  // Check coverage at response time only. Do not assume a shared model-update cadence.
+  const start=wall-offset*1000, end=start+interval*1000;
+  return {start,end,covered:start<=checkedAt&&checkedAt<end};
+}
+function slotLabel(slot, hasValues){
+  if(!slot)return label('horário ou dados indisponíveis','time or data unavailable');
+  const display=ms=>saoPauloDay(ms)+' '+timeInSaoPaulo.format(ms);
+  const end=saoPauloDay(slot.end)===saoPauloDay(slot.start)?timeInSaoPaulo.format(slot.end):display(slot.end);
+  const note=!slot.covered?label(' (fora do horário consultado)',' (outside the checked time)'):
+    !hasValues?label(' (sem dados)',' (no data)'):'';
+  return display(slot.start)+' – '+end+note;
+}
+function slotNote(slot, hasValues){
+  const ended=slot?.covered&&hasValues?'<span data-slot-end="'+slot.end+'" hidden>'+label(' (intervalo encerrado)',' (interval has ended)')+'</span>':'';
+  return slotLabel(slot,hasValues)+ended;
+}
+function markElapsedSlots(){
+  clearTimeout(slotExpiryTimer);
+  if(document.hidden)return;
+  const now=Date.now();
+  let next=Infinity;
+  grid.querySelectorAll('[data-slot-end]').forEach(el=>{
+    const end=Number(el.dataset.slotEnd);
+    el.hidden=now<end;
+    if(now<end)next=Math.min(next,end);
   });
-  const currentCount=grid.children.length, dailyCount=fbody.children.length;
-  if(!grid.children.length)grid.innerHTML=label('<p class="empty-state">Não foi possível carregar agora. Tente novamente.</p>','<p class="empty-state">Forecast unavailable. Please try again.</p>');
-  if(!fbody.children.length)fbody.innerHTML=label('<tr><td class="muted" style="padding:16px">Previsão indisponível no momento.</td></tr>','<tr><td class="muted" style="padding:16px">Forecast currently unavailable.</td></tr>');
-  const checkedAt=new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit',timeZone:'America/Sao_Paulo'});
-  const status = document.getElementById('updated-now');
-  if (currentCount || dailyCount) {
-    status.textContent = label(
-      `Consulta às ${checkedAt} · Dados atuais: ${currentCount}/${praias.length} praias · Previsão diária: ${dailyCount}/${praias.length} (America/Sao_Paulo) · Fonte: Open-Meteo. Horário da consulta, não da medição.`,
-      `Checked at ${checkedAt} · Current forecasts: ${currentCount}/${praias.length} beaches · Daily: ${dailyCount}/${praias.length} (America/Sao_Paulo) · Source: Open-Meteo. Time of request.`
-    );
-  } else {
-    status.textContent = label(
-      `Dados indisponíveis · Tentativa de consulta às ${checkedAt} (America/Sao_Paulo) · Fonte: Open-Meteo`,
-      `Data unavailable · Last attempt at ${checkedAt} (America/Sao_Paulo) · Source: Open-Meteo`
-    );
-  }
+  // Refresh only the wording when an interval ends. Network requests keep their existing schedule.
+  if(Number.isFinite(next))slotExpiryTimer=setTimeout(markElapsedSlots,next-Date.now());
+}
+function dailyForecast(data, dates){
+  const d=data?.daily;
+  if(data?.timezone!==TZ||!Array.isArray(d?.time)||!Array.isArray(d.wave_height_max)||d.time.length!==d.wave_height_max.length)return null;
+  const byDate=new Map();
+  d.time.forEach((date,i)=>{
+    if(!dates.includes(date))return;
+    const value=d.wave_height_max[i];
+    // Repeated dates are ambiguous and must not silently overwrite another value.
+    byDate.set(date,!byDate.has(date)&&validHeight(value)?value:null);
+  });
+  const heights=dates.map(date=>byDate.get(date)??null);
+  return heights.some(validHeight)?heights:null;
+}
+function renderDaily(results, dayKey){
+  // Iterate over calendar dates, not browser-local instants. A person's device zone must not shift the columns.
+  const base=Date.parse(dayKey+'T00:00:00Z');
+  const dates=Array.from({length:7},(_,i)=>new Date(base+i*DAY));
+  const dateKeys=dates.map(date=>date.toISOString().slice(0,10));
+  let dailyCount=0;
+  fbody.innerHTML=results.map(({m,beachName})=>{
+    const heights=dailyForecast(m,dateKeys);
+    if(!heights)return '';
+    dailyCount++;
+    const cells=heights.map(h=>{
+      const cls=h===null?'':h<0.8?'cell-boa':h<1.5?'cell-ok':'cell-ruim';
+      return '<td class="'+cls+'">'+(h===null?'—':h.toFixed(1))+'</td>';
+    }).join('');
+    return '<tr><th class="bname" scope="row">'+beachName+'</th>'+cells+'</tr>';
+  }).join('')||label('<tr><td class="muted" style="padding:16px">Previsão diária indisponível para estas datas.</td></tr>',
+                       '<tr><td class="muted" style="padding:16px">Daily forecast unavailable for these dates.</td></tr>');
+  fhead.innerHTML=label('<th scope="col">Praia</th>','<th scope="col">Beach</th>')+(dailyCount?
+    dates.map(dt=>'<th scope="col">'+DIAS[dt.getUTCDay()]+' '+dt.getUTCDate()+'/'+(dt.getUTCMonth()+1)+'</th>').join(''):'');
+  return dailyCount;
+}
+function renderCards(results, checkedAt){
+  let marineCount=0, windCount=0;
+  grid.innerHTML=results.map(({m,c,beachName})=>{
+    const marineSlot=modelSlot(m,checkedAt), windSlot=modelSlot(c,checkedAt);
+    const waves=marineSlot?.covered?m.current:{}, air=windSlot?.covered?c.current:{};
+    const h=validHeight(waves.wave_height)?waves.wave_height:null, per=numeric(waves.wave_period), dir=numeric(waves.wave_direction), sst=numeric(waves.sea_surface_temperature);
+    const wind=numeric(air.wind_speed_10m), wdir=numeric(air.wind_direction_10m), gust=numeric(air.wind_gusts_10m);
+    const hasMarine=h!==null||sst!==null, hasWind=wind!==null||gust!==null;
+    if(!hasMarine&&!hasWind)return '';
+    if(hasMarine)marineCount++;
+    if(hasWind)windCount++;
+    const waveHtml=h===null?'':'<div class="big">'+h.toFixed(1)+' m</div><div class="muted">'+label('ondas · período','waves · period')+' '+(per===null?'—':per.toFixed(0)+' s')+' · '+label('direção','direction')+' '+(dir===null?'—':dirCompass(dir))+'</div>';
+    const waterHtml=sst===null?'':'<span>🌡️ '+label('água','water')+' '+sst.toFixed(1)+'°C</span>';
+    const windHtml=wind===null?'':'<span>💨 '+wind.toFixed(0)+' km/h '+(wdir===null?'':dirCompass(wdir))+'</span>';
+    const gustHtml=gust===null?'':'<span>🌬️ '+label('rajadas','gusts')+' '+gust.toFixed(0)+' km/h</span>';
+    const badge=h===null?'':'<span class="badge '+clsFor(h)+'">'+lblFor(h)+'</span>';
+    return '<article class="card"><h3>🏖️ '+beachName+'</h3>'+waveHtml+'<div class="meta">'+waterHtml+windHtml+gustHtml+'</div>'+badge+
+      '<div class="card-details muted"><p>'+label('Ondas e água','Waves and water')+': '+slotNote(marineSlot,hasMarine)+'</p><p>'+label('Vento','Wind')+': '+slotNote(windSlot,hasWind)+'</p></div></article>';
+  }).join('')||label('<p class="empty-state">Nenhuma previsão por horário disponível para esta consulta. Valores sem horário confirmado ou fora do intervalo não são mostrados.</p>',
+                       '<p class="empty-state">No time-specific forecast available for this check. Values without a confirmed time or outside the checked interval are not shown.</p>');
+  return {marineCount,windCount};
+}
+function renderStatus({checkedAt,marineCount,windCount,dailyCount}){
+  const checked=saoPauloDay(checkedAt)+' '+timeInSaoPaulo.format(checkedAt), total=praias.length;
+  status.textContent=marineCount||windCount||dailyCount?label(
+    'Consulta concluída às '+checked+' (Brasília) · Mar: '+marineCount+'/'+total+' praias · Vento: '+windCount+'/'+total+' · Previsão diária: '+dailyCount+'/'+total+' · Fonte: Open-Meteo. As contagens se referem a esta consulta. Não são medições na praia.',
+    'Checked at '+checked+' (Brasília) · Marine: '+marineCount+'/'+total+' beaches · Wind: '+windCount+'/'+total+' · Daily forecast: '+dailyCount+'/'+total+' · Source: Open-Meteo. Counts reflect this check. These are not measurements at the beach.'
+  ):label('Dados indisponíveis · Tentativa de consulta às '+checked+' (Brasília) · Fonte: Open-Meteo',
+          'Data unavailable · Last attempt at '+checked+' (Brasília) · Source: Open-Meteo');
+}
+function syncDailyDate(){
+  const day=saoPauloDay(Date.now());
+  if(!snapshot||snapshot.day===day)return;
+  snapshot.day=day;
+  snapshot.dailyCount=renderDaily(snapshot.results,day);
+  renderStatus(snapshot);
+}
+function refreshForecast(){
+  if(refreshInFlight||document.hidden)return;
+  if(Date.now()-lastAttempt<15*60*1000){markElapsedSlots();syncDailyDate();return;}
+  clearTimeout(slotExpiryTimer);
+  refreshInFlight=true;lastAttempt=Date.now();
+  grid.setAttribute('aria-busy','true');fbody.setAttribute('aria-busy','true');
+  grid.innerHTML=label('<p class="empty-state">Consultando previsão de modelo…</p>','<p class="empty-state">Checking model forecast…</p>');
+  fbody.innerHTML='';fhead.innerHTML=label('<th scope="col">Praia</th>','<th scope="col">Beach</th>');
+  status.textContent=label('Consulta em andamento','Checking forecast');
 
-}).finally(()=>{refreshInFlight=false;grid.setAttribute('aria-busy','false');});
+  Promise.all(praias.map(p=>{
+    const marine=fetchData(`https://marine-api.open-meteo.com/v1/marine?latitude=${p.lat}&longitude=${p.lon}&cell_selection=sea&current=wave_height,wave_period,wave_direction,sea_surface_temperature&daily=wave_height_max,wave_period_max,wave_direction_dominant&timezone=America/Sao_Paulo`);
+    const clima=fetchData(`https://api.open-meteo.com/v1/forecast?latitude=${p.lat}&longitude=${p.lon}&current=wind_speed_10m,wind_direction_10m,wind_gusts_10m,temperature_2m&timezone=America/Sao_Paulo`);
+    return Promise.allSettled([marine,clima]).then(([m,c])=>({
+      beachName:english?p.nome.replace(/^Região de (.+)$/,'$1 area'):p.nome,
+      m:m.value,
+      c:c.value
+    }));
+  })).then(results=>{
+    const checkedAt=Date.now();
+    snapshot={results,checkedAt,day:null,...renderCards(results,checkedAt)};
+    markElapsedSlots();
+    syncDailyDate();
+  }).finally(()=>{
+    refreshInFlight=false;grid.setAttribute('aria-busy','false');fbody.setAttribute('aria-busy','false');
+  });
 }
 refreshForecast();
 window.addEventListener('focus',refreshForecast);

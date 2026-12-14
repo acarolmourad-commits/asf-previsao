@@ -4,24 +4,43 @@ const {chromium}=require('playwright');
 const widths=[320,390,768,1280];
 const captureWidths=new Set([390,1280]);
 const dates=Array.from({length:7},(_,i)=>`2026-11-${15+i}`);
+const checkedAt='2026-11-16T02:52:00Z'; // 15 Nov, 23:52 in São Paulo, regardless of device zone.
 
-async function fixturePage(browser,html,width,failed=false,english=false){
- const page=await browser.newPage({viewport:{width,height:900}});
+async function fixturePage(browser,html,width,failed=false,english=false,rollover=false){
+ const page=await browser.newPage({viewport:{width,height:900},timezoneId:'Asia/Tokyo'});
+ await page.clock.install({time:new Date(checkedAt)});
  const errors=[];
  page.on('pageerror',error=>errors.push(error.message));
  await page.emulateMedia({reducedMotion:'reduce'});
  const origin='https://previsao.asf.surf/'+(english?'?lang=en':'');
  const destination='https://asf.surf/?lang='+(english?'en':'pt-BR')+'#forecast-home-card';
- await page.addInitScript(({failed,dates})=>{
-  window.fetch=async url=>({ok:!failed,status:failed?429:200,json:async()=>String(url).includes('marine-api')?
-   {current:{time:'2026-11-15T10:00',wave_height:0.8,wave_period:9,wave_direction:120,sea_surface_temperature:24.5},
-    daily:{time:dates,wave_height_max:[0.8,1.2,1.6,0.7,1.0,1.3,0.9]}}:
-   {current:{time:'2026-11-15T10:00',wind_speed_10m:12,wind_direction_10m:90,wind_gusts_10m:24}}});
- },{failed,dates});
+ await page.addInitScript(({failed,dates,rollover})=>{
+  let calls=0;
+  const zone={timezone:'America/Sao_Paulo',utc_offset_seconds:-10800};
+  const thisSlot={time:'2026-11-15T23:45',interval:900};
+  window.fetch=async url=>{
+   calls++;
+   const fail=failed||(rollover&&calls>16);
+   const query=new URL(url);
+   const isMarine=query.hostname==='marine-api.open-meteo.com';
+   const lat=query.searchParams.get('latitude');
+   const current=isMarine?{...thisSlot,wave_height:0.8,wave_period:9,wave_direction:120,sea_surface_temperature:24.5}:
+    {...thisSlot,wind_speed_10m:12,wind_direction_10m:90,wind_gusts_10m:24};
+   const daily={time:dates,wave_height_max:[0.8,1.2,1.6,0.7,1.0,1.3,0.9]};
+   if(rollover&&isMarine&&lat==='-23.85'){
+    daily.time=['2026-11-17','2026-11-15','2026-11-15','2026-11-16','2026-11-14','2026-11-22'];
+    daily.wave_height_max=[1.9,4,7,1.5,8.8,9.9];
+   }
+   if(rollover&&!isMarine&&lat==='-23.85')current.time='2026-11-15T23:30';
+   if(rollover&&isMarine&&lat==='-23.99')delete current.time;
+   if(rollover&&isMarine&&lat==='-23.96')current.time='2026-11-31T23:45';
+   return {ok:!fail,status:fail?429:200,json:async()=>({...zone,current,...(isMarine?{daily}:{})})};
+  };
+ },{failed,dates,rollover});
  await page.route('**/*',route=>{
   const url=new URL(route.request().url());
   if(url.origin==='https://previsao.asf.surf' && url.pathname==='/' && url.search===new URL(origin).search)
-   return route.fulfill({contentType:'text/html',body:html});
+   return route.fulfill({contentType:'text/html; charset=utf-8',body:html});
   if(url.origin==='https://asf.surf' && url.pathname==='/' && url.search===new URL(destination).search)
    return route.fulfill({contentType:'text/html',body:'<a id="forecast-home-card">Destino simulado</a>'});
   if(url.origin==='https://alerta.asf.surf' && url.pathname==='/')
@@ -29,7 +48,7 @@ async function fixturePage(browser,html,width,failed=false,english=false){
   return route.abort();
  });
  await page.goto(origin,{waitUntil:'domcontentloaded'});
- await page.waitForFunction(()=>/Consulta às|indisponíveis|Checked at|Data unavailable/.test(document.querySelector('#updated-now')?.textContent||''));
+ await page.waitForFunction(()=>document.querySelector('#grid')?.getAttribute('aria-busy')==='false');
  return {page,errors,origin,destination};
 }
 
@@ -61,6 +80,9 @@ async function assertLayout(page,width,failed,english=false){
  if(!failed){
   assert.equal(await page.locator('#fhead th[scope="col"]').count(),8,'Beach plus seven day column headers');
   assert.equal(await page.locator('#fbody th[scope="row"]').count(),8,'Beach names must identify table rows');
+ }else{
+  assert.equal(await page.locator('#fhead th').count(),1,'Do not show dated columns for total outage');
+  assert.equal(await page.locator('#fbody th[scope="row"]').count(),0,'Do not show stale rows after failure');
  }
  const activeLanguage=page.locator('.language-switch a[aria-current="page"]');
  assert.equal(await activeLanguage.count(),1,'Only one language is current');
@@ -85,6 +107,32 @@ async function assertLayout(page,width,failed,english=false){
   assert(link.visible,`Language link is hidden: ${link.label}`);
   assert(link.ratio>=4.5,`Language link lacks contrast: ${link.label} (${link.ratio.toFixed(2)}:1)`);
  }
+}
+
+async function assertForecastTime(page,english){
+ const status=page.locator('#updated-now');
+ const firstDates=page.locator('#fhead th');
+ const heights=page.locator('#fbody tr:first-child td');
+ const bertioga=page.locator('#grid .card').filter({hasText:'Bertioga'});
+ assert.match(await status.textContent(),english?/23:52.*Marine: 6\/8.*Wind: 7\/8.*Daily forecast: 8\/8/:/23:52.*Mar: 6\/8.*Vento: 7\/8.*Previsão diária: 8\/8/);
+ assert.deepEqual(await heights.allTextContents(),['—','1.5','1.9','—','—','—','—']);
+ assert.match(await bertioga.innerText(),english?/23:30 – 23:45 \(outside the checked time\)/:/23:30 – 23:45 \(fora do horário consultado\)/);
+ assert.doesNotMatch(await bertioga.innerText(),/12 km\/h/);
+ assert.equal(await page.locator('#grid .card').filter({hasText:'Guarujá'}).locator('.big').count(),0,'Reject missing marine timestamp');
+ assert.equal(await page.locator('#grid .card').filter({hasText:'Santos'}).locator('.big').count(),0,'Reject invalid marine date');
+ assert.match(await firstDates.nth(1).textContent(),/15\/11/);
+ assert.equal(await page.locator('[data-slot-end]:visible').count(),0);
+ await page.clock.runFor(8*60*1000+500);
+ assert.equal(await page.locator('#grid .card').count(),8,'Do not request again at the end of the slot');
+ assert.match(await firstDates.nth(1).textContent(),/16\/11/,'Use São Paulo day, not the device day');
+ assert.match(await firstDates.nth(7).textContent(),/22\/11/);
+ assert.deepEqual(await heights.allTextContents(),['1.5','1.9','—','—','—','—','9.9']);
+ assert.match(await bertioga.innerText(),english?/23:45 – 2026-11-16 00:00 \(interval has ended\)/:/23:45 – 2026-11-16 00:00 \(intervalo encerrado\)/);
+ await page.clock.runFor(7*60*1000+500);
+ await page.waitForFunction(()=>/indisponíveis|Data unavailable/.test(document.querySelector('#updated-now').textContent));
+ assert.equal(await page.locator('#grid .card').count(),0,'Remove all stale cards on failed refresh');
+ assert.equal(await firstDates.count(),1);
+ assert.equal(await page.locator('#fbody th[scope="row"]').count(),0);
 }
 
 (async()=>{
@@ -159,6 +207,13 @@ async function assertLayout(page,width,failed,english=false){
    assert.equal(await page.locator('#faq:target').innerText(),'Perguntas frequentes');
    assert.deepEqual(errors,[],'Unexpected page errors');
    console.log('PASS keyboard, language and footer links',width,english?'EN':'PT');
+   await page.close();
+  }
+  for(const english of [false,true]){
+   const {page,errors}=await fixturePage(browser,html,390,false,english,true);
+   await assertForecastTime(page,english);
+   assert.deepEqual(errors,[],'Unexpected page errors after refreshing');
+   console.log('PASS dated forecasts, slot expiry, midnight and failed refresh',english?'EN':'PT');
    await page.close();
   }
  }finally{await browser.close();}
