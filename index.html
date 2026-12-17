@@ -160,7 +160,7 @@ a,button,summary{touch-action:manipulation}
 <div class="hero-copy">
 <div class="tag" data-en="ASF · Forecast centre">ASF · Central de Previsões</div>
 <h1 data-en="Surf forecasts in one place">Todas as previsões de surf em um só lugar</h1>
-<p data-en="Modelled waves, wind and water temperatures for eight beaches, a seven-day outlook and an interactive map, supported by Surf Day Check.">Ondas, vento e temperatura da água — previsão de modelo para 8 praias, previsão de 7 dias e mapa interativo, com o apoio do Surf Day Check.</p>
+<p data-en="Modelled waves, wind and water temperatures at eight coastal locations, a seven-day outlook and an interactive map, supported by Surf Day Check.">Ondas, vento e temperatura da água — previsão de modelo em 8 pontos do litoral, previsão de 7 dias e mapa interativo, com o apoio do Surf Day Check.</p>
 </div>
 </div>
 </header>
@@ -182,8 +182,9 @@ a,button,summary{touch-action:manipulation}
 
 <!-- Previsão de modelo: Open-Meteo -->
 <section class="forecast-section" id="agora" aria-labelledby="agora-titulo">
-<h2 class="section-title" id="agora-titulo" data-en="📡 Time-specific forecast for eight beaches in São Paulo">📡 Previsão por horário — 8 praias de SP</h2>
+<h2 class="section-title" id="agora-titulo" data-en="📡 Time-specific forecast for eight locations on the São Paulo coast">📡 Previsão por horário — 8 pontos do litoral de SP</h2>
 <p class="section-sub" data-en="Waves, wind and water temperature. Model forecasts from Open-Meteo, not measurements at the beach.">Ondas, vento e temperatura da água. Previsão de modelo do Open-Meteo, não medição na praia.</p>
+<p class="section-sub" id="pontos-da-previsao"><span data-en="Coverage: four regional points (Bertioga, Guarujá, Santos and São Sebastião) and four named beaches (Maresias, Camburizinho, Praia da Baleia and Itamambuca in Ubatuba). Regional points do not represent every beach in a municipality.">Cobertura: quatro pontos regionais (Bertioga, Guarujá, Santos e São Sebastião) e quatro praias (Maresias, Camburizinho, Praia da Baleia e Itamambuca, em Ubatuba). Os pontos regionais não representam todas as praias do município.</span> <a href="#sete-dias" data-en="Compare daily maximum wave heights">Compare as alturas máximas por dia</a>.</p>
 <details class="model-notes"><summary data-en="About the data and updates">Sobre os dados e a atualização</summary><p data-en="Locations are approximate: the API selects a nearby marine grid cell that may differ from the beach. This page checks every 15 minutes while visible and when reopened after that interval. Models update on their own schedules. Forecast times use America/Sao_Paulo (Brasília time).">Pontos aproximados: a API seleciona uma célula marinha que pode diferir da praia. Nova consulta a cada 15 minutos enquanto a página está visível e ao retornar após esse intervalo; os modelos têm frequência própria de atualização. Os horários das previsões usam America/Sao_Paulo (horário de Brasília).</p><p data-en="Each check shows only forecasts with a confirmed interval that includes the time of the check. If an interval ends while a card is still displayed, the card shows “interval has ended” until the next check. The interval does not say when the model was run or whether conditions are safe.">Cada consulta mostra apenas previsões com um intervalo confirmado que inclui a hora da consulta. Se o intervalo terminar enquanto o cartão estiver na tela, aparece “intervalo encerrado” até a próxima consulta. O intervalo não indica quando o modelo foi atualizado nem se o mar está seguro.</p></details>
 <p class="updated" id="updated-now" role="status" aria-live="polite" aria-atomic="true"></p>
 <div class="grid forecast-grid" id="grid" aria-busy="true"><p class="empty-state" data-en="Checking model forecast…">Consultando previsão de modelo…</p></div>

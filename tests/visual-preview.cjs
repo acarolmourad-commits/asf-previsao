@@ -74,6 +74,13 @@ async function assertLayout(page,width,failed,english=false){
  assert.equal(await page.locator('#grid .card h3').count(),failed?0:8,'Beach headings must be below section headings');
  assert.equal(await page.locator('#grid .card h2').count(),0);
  assert.equal(await page.locator('#agora h2').count(),1);
+ const coverage=page.locator('#pontos-da-previsao');
+ assert.equal(await coverage.count(),1,'Keep one coverage summary even during a model outage');
+ const coverageText=await coverage.innerText();
+ for (const location of ['Bertioga','Guarujá','Santos','São Sebastião','Maresias','Camburizinho','Praia da Baleia','Itamambuca','Ubatuba'])
+  assert(coverageText.includes(location),`Missing forecast location: ${location}`);
+ assert.match(coverageText,english?/Regional points do not represent every beach/:/Os pontos regionais não representam todas as praias/);
+ assert.equal(await coverage.getByRole('link',{name:english?'Compare daily maximum wave heights':'Compare as alturas máximas por dia',exact:true}).getAttribute('href'),'#sete-dias');
  assert((await page.locator('#ftable caption').innerText()).trim(),'Forecast table needs an accessible caption');
  assert.equal(await page.locator('.table-scroll').getAttribute('tabindex'),'0');
  assert.equal(await page.locator('.table-scroll').getAttribute('role'),'region');
@@ -178,6 +185,9 @@ async function assertForecastTime(page,english){
     await link.press('Enter');
     assert.equal(new URL(page.url()).hash,'#'+id);
    }
+   await page.locator('#pontos-da-previsao a').press('Enter');
+   assert.equal(new URL(page.url()).hash,'#sete-dias');
+   assert.equal(await page.locator('#sete-dias:target').count(),1,'Coverage shortcut must reach the actual seven-day section');
    const scroller=page.locator('.table-scroll');
    const canScroll=await scroller.evaluate(el=>el.scrollWidth>el.clientWidth);
    if(canScroll){
