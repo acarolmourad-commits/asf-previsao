@@ -24,9 +24,9 @@ async function fixturePage(browser,html,width,failed=false,english=false,rollove
    const query=new URL(url);
    const isMarine=query.hostname==='marine-api.open-meteo.com';
    const lat=query.searchParams.get('latitude');
-   const current=isMarine?{...thisSlot,wave_height:0.8,wave_period:9,wave_direction:120,sea_surface_temperature:24.5}:
+   const current=isMarine?{...thisSlot,wave_height:0.751,wave_period:9,wave_direction:120,sea_surface_temperature:24.5}:
     {...thisSlot,wind_speed_10m:12,wind_direction_10m:90,wind_gusts_10m:24};
-   const daily={time:dates,wave_height_max:[0.8,1.2,1.6,0.7,1.0,1.3,0.9]};
+   const daily={time:dates,wave_height_max:[0.749,0.751,1.449,1.451,0,1.5,0.8]};
    if(rollover&&isMarine&&lat==='-23.85'){
     daily.time=['2026-11-17','2026-11-15','2026-11-15','2026-11-16','2026-11-14','2026-11-22'];
     daily.wave_height_max=[1.9,4,7,1.5,8.8,9.9];
@@ -87,6 +87,12 @@ async function assertLayout(page,width,failed,english=false){
  if(!failed){
   assert.equal(await page.locator('#fhead th[scope="col"]').count(),8,'Beach plus seven day column headers');
   assert.equal(await page.locator('#fbody th[scope="row"]').count(),8,'Beach names must identify table rows');
+  assert.equal(await page.locator('#grid .card .big').first().innerText(),'0.8 m');
+  assert.equal(await page.locator('#grid .card .badge').first().getAttribute('class'),'badge ok');
+  assert.match(await page.locator('#grid .card .badge').first().innerText(),english?/0\.8 to under 1\.5 m/:/0,8 a menos de 1,5 m/);
+  const bandCells=page.locator('#fbody tr:first-child td');
+  assert.deepEqual(await bandCells.allTextContents(),['0.7','0.8','1.4','1.5','0.0','1.5','0.8']);
+  assert.deepEqual(await bandCells.evaluateAll(cells=>cells.map(c=>c.className)),['cell-boa','cell-ok','cell-ok','cell-ruim','cell-boa','cell-ruim','cell-ok']);
  }else{
   assert.equal(await page.locator('#fhead th').count(),1,'Do not show dated columns for total outage');
   assert.equal(await page.locator('#fbody th[scope="row"]').count(),0,'Do not show stale rows after failure');
