@@ -212,6 +212,7 @@ a,button,summary{touch-action:manipulation}
 <tbody id="fbody" aria-busy="true"><tr><td class="muted" style="padding:16px" data-en="Loading forecast…">Carregando previsão…</td></tr></tbody>
 </table>
 </div>
+<p class="table-hint" data-en="Height bands use the displayed value rounded to one decimal place; they are not safety ratings.">As faixas usam o valor exibido, arredondado a uma casa decimal; não são classificações de segurança.</p>
 <div class="legend">
 <span><i style="background:#116344" aria-hidden="true"></i><span data-en="height below 0.8 m">altura abaixo de 0,8 m</span></span>
 <span><i style="background:#795300" aria-hidden="true"></i><span data-en="height from 0.8 to under 1.5 m">altura de 0,8 a menos de 1,5 m</span></span>
@@ -268,7 +269,7 @@ src="https://embed.windy.com/embed2.html?lat=-23.70&lon=-45.40&detailLat=-23.80&
 <a class="src" href="https://alerta.asf.surf/#faq" hreflang="pt-BR"><span class="ic" aria-hidden="true">📋</span><span><b data-en="ASF Alerta safety FAQ (in Portuguese)">Perguntas de segurança no ASF Alerta</b><small data-en="Check signs and ask lifeguards at the beach; forecasts do not assess safety.">Confira a sinalização e consulte os guarda-vidas na praia. A previsão não avalia a segurança.</small></span></a>
 </div>
 
-<p class="safety-note">💡 <strong data-en="Tip:">Dica:</strong> <span data-en="The colours describe wave height only, not safety or suitability for your ability. Currents, wind, period and local conditions also matter. No forecast replaces observing the sea. Observe for 10–15 minutes when you arrive. If in doubt, stay out.">As faixas indicam apenas altura, não segurança ou adequação ao nível da surfista. Correntes, vento, período e condições locais também importam. Nenhuma previsão substitui a observação do mar. Chegue na praia, observe por 10–15 minutos e, na dúvida, não entre. 🌊</span></p>
+<p class="safety-note">💡 <strong data-en="Tip:">Dica:</strong> <span data-en="The colours describe the displayed wave height (rounded to one decimal place), not safety or suitability for your ability. Currents, wind, period and local conditions also matter. No forecast replaces observing the sea. Observe for 10–15 minutes when you arrive. If in doubt, stay out.">As faixas indicam apenas a altura exibida (uma casa decimal), não segurança ou adequação ao nível da surfista. Correntes, vento, período e condições locais também importam. Nenhuma previsão substitui a observação do mar. Chegue na praia, observe por 10–15 minutos e, na dúvida, não entre. 🌊</span></p>
 </section>
 <script>
 const english = new URLSearchParams(location.search).get('lang') === 'en';
@@ -302,8 +303,10 @@ const praias=[
 const DIAS=english ? ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'] : ['dom','seg','ter','qua','qui','sex','sáb'];
 function dirCompass(g){const d=english ? ['N','NE','E','SE','S','SW','W','NW'] : ['N','NE','L','SE','S','SO','O','NO'];return d[Math.round(g/45)%8];}
 function validHeight(h){return Number.isFinite(h)&&h>=0;}
-function clsFor(h){return !validHeight(h)?'ok':h<0.8?'boa':h<1.5?'ok':'ruim';}
-function lblFor(h){return !validHeight(h)?label('sem dados','no data'):h<0.8?label('altura abaixo de 0,8 m','height below 0.8 m'):h<1.5?label('altura de 0,8 a menos de 1,5 m','height from 0.8 to under 1.5 m'):label('altura a partir de 1,5 m','height of 1.5 m or more');}
+// The visual bands use the same value shown to the reader (one decimal).
+function displayedHeight(h){return validHeight(h)?Number(h.toFixed(1)):null;}
+function clsFor(h){const v=displayedHeight(h);return v===null?'ok':v<0.8?'boa':v<1.5?'ok':'ruim';}
+function lblFor(h){const v=displayedHeight(h);return v===null?label('sem dados','no data'):v<0.8?label('altura abaixo de 0,8 m','height below 0.8 m'):v<1.5?label('altura de 0,8 a menos de 1,5 m','height from 0.8 to under 1.5 m'):label('altura a partir de 1,5 m','height of 1.5 m or more');}
 async function fetchData(url){const controller=new AbortController();const timeout=setTimeout(()=>controller.abort(),12000);try{const r=await fetch(url,{signal:controller.signal});if(!r.ok)throw new Error('HTTP '+r.status);const data=await r.json();if(!data||data.error)throw new Error('Dados indisponíveis');return data;}finally{clearTimeout(timeout);}}
 function numeric(v){return Number.isFinite(v)?v:null;}
 
@@ -381,7 +384,7 @@ function renderDaily(results, dayKey){
     if(!heights)return '';
     dailyCount++;
     const cells=heights.map(h=>{
-      const cls=h===null?'':h<0.8?'cell-boa':h<1.5?'cell-ok':'cell-ruim';
+      const cls=h===null?'':'cell-'+clsFor(h);
       return '<td class="'+cls+'">'+(h===null?'—':h.toFixed(1))+'</td>';
     }).join('');
     return '<tr><th class="bname" scope="row">'+beachName+'</th>'+cells+'</tr>';
